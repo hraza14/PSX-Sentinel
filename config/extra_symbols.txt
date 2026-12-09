@@ -1,0 +1,3 @@
+# One PSX symbol per line. These are fetched on top of the KSE-100.
+# Add small or thinly traded stocks you want to watch, for example:
+# SYMBOL

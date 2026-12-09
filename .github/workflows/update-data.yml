@@ -1,0 +1,42 @@
+# Fetches the last PSX trading session every weekday and commits data/latest.json.
+# Streamlit Community Cloud picks up the commit, so the online app always shows the latest session.
+name: Update PSX data
+
+on:
+  schedule:
+    - cron: "0 12 * * 1-5"   # 17:00 Pakistan time, after the PSX close
+    - cron: "0 15 * * 1-5"   # 20:00 Pakistan time, a second try
+  workflow_dispatch:          # "Run workflow" button in the Actions tab
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-data
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install requirements
+        run: pip install -r requirements.txt
+      - name: Fetch the last PSX session and score every stock
+        run: python fetch_live_data.py
+      - name: Commit the new data
+        run: |
+          git config user.name "psx-sentinel-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/latest.json
+          if git diff --cached --quiet; then
+            echo "No new data."
+          else
+            git commit -m "Update PSX data $(date -u +%Y-%m-%d)"
+            git push
+          fi

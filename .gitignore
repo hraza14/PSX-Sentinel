@@ -1,0 +1,7 @@
+# Keep the app data (data/latest.json) in git; ignore the local fetch cache.
+data/live_snapshot.pkl
+data/*.tmp
+__pycache__/
+*.pyc
+tests/_out/
+.streamlit/secrets.toml
