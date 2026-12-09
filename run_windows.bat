@@ -16,5 +16,6 @@ if errorlevel 1 echo Could not fetch PSX data now. The app will open with the la
 echo.
 echo [3/3] Starting PSX Sentinel. Your browser will open at http://localhost:8501
 echo Keep this window open while you use the app. Close it to stop.
+start "" cmd /c "timeout /t 5 >nul & start http://localhost:8501"
 python -m streamlit run app.py
 pause
